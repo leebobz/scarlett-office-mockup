@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scarlett's Office · mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f5f2}
+a{color:#0b5a63}a:hover{color:#073f45}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #0e6670;outline-offset:2px}
+.pulse{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(14,102,112,.45)}to{box-shadow:0 0 0 7px rgba(14,102,112,0)}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+<div style="min-height: 100vh; background: #f6f5f2; color: #17181a; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#0e6670" stroke-width="2"></circle><circle cx="20" cy="20" r="11" fill="none" stroke="#0e6670" stroke-width="2" opacity=".5"></circle><circle cx="20" cy="20" r="4.5" fill="#0e6670"></circle></svg>
+<div>
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.1">Scarlett's Office</div>
+<div style="color: #5d6066; font-size: 13px">Solea Mactan · wave 1 agents</div>
+</div>
+</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #7f4500; background: #fcefdc; border: 1px solid #f3d7ad; border-radius: 999px; padding: 4px 12px">Mockup · sample data</div>
+</header>
+
+<nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 6px; background: #ffffff; border: 1px solid #e5e4df; border-radius: 12px; padding: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="flex: 1 1 120px; min-height: 44px; border: 0; border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px; background: {{t.bg}}; color: {{t.fg}}">
+<span>{{t.label}}</span>
+<sc-if value="{{t.hasCount}}" hint-placeholder-val="{{false}}"><span style="min-width: 20px; height: 20px; border-radius: 999px; background: #d97706; color: #ffffff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; box-sizing: border-box">{{t.count}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{isOffice}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Office floor" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+
+<button type="button" onClick="{{pickScarlett}}" aria-pressed="{{scarlettPressed}}" style="text-align: left; width: 100%; background: #0f2a2e; color: #ffffff; border: 2px solid {{scarlettBorder}}; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; box-sizing: border-box">
+<span style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid #5fc3cc; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 40px; height: 40px; border-radius: 50%; background: #5fc3cc; color: #0f2a2e; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">S</span></span>
+<span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9fd8dd">GM office · orchestrator</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Scarlett</span>
+<span style="color: #d3e6e8; font-size: 14px">Routes every question to the right agent, gathers the answers and logs each step.</span>
+</span>
+<span style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; min-width: 76px"><span style="display: block; font-size: 22px; font-weight: 600">{{nWorking}}</span><span style="font-size: 12px; color: #d3e6e8">working</span></span>
+<span style="background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; min-width: 76px"><span style="display: block; font-size: 22px; font-weight: 600; color: #fbbf6b">{{pendingTotal}}</span><span style="font-size: 12px; color: #d3e6e8">need you</span></span>
+<span style="background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; min-width: 76px"><span style="display: block; font-size: 22px; font-weight: 600">{{nDone}}</span><span style="font-size: 12px; color: #d3e6e8">done</span></span>
+</span>
+</button>
+
+<div aria-hidden="true" style="display: flex; justify-content: center; height: 14px"><div style="width: 2px; background: #c9d9da"></div></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<sc-for list="{{rooms}}" as="room" hint-placeholder-count="4">
+<button type="button" onClick="{{room.pick}}" aria-pressed="{{room.pressed}}" style="text-align: left; background: #ffffff; border: 2px solid {{room.border}}; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; color: #17181a; box-sizing: border-box">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">{{room.roomNo}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: {{room.pillBg}}; color: {{room.pillFg}}"><span class="{{room.dotClass}}" style="width: 8px; height: 8px; border-radius: 50%; background: {{room.dot}}"></span>{{room.statusLabel}}</span>
+</span>
+<span style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #eef4f4; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0e6670" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{room.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2">{{room.name}}</span>
+<span style="font-size: 13px; color: #5d6066">{{room.now}}</span>
+</span>
+</span>
+<sc-if value="{{room.showProgress}}" hint-placeholder-val="{{false}}">
+<span style="display: block; height: 6px; background: #eceae4; border-radius: 999px; overflow: hidden"><span style="display: block; height: 100%; width: {{room.progressW}}; background: #0e6670; border-radius: 999px"></span></span>
+</sc-if>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{room.desks}}" as="desk" hint-placeholder-count="2">
+<span style="font-size: 12px; border-radius: 6px; padding: 2px 8px; border: 1px {{desk.line}} #c9c7bf; color: {{desk.fg}}; background: {{desk.bg}}">{{desk.n}}</span>
+</sc-for>
+</span>
+</button>
+</sc-for>
+</div>
+
+<div style="background: #ffffff; border: 1px dashed #c9c7bf; border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066; margin-right: 6px">Next waves · planned</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">Front Office</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">Housekeeping</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">F&amp;B</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">Sales</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">HR</span>
+<span style="font-size: 12px; color: #5d6066; border: 1px dashed #c9c7bf; border-radius: 6px; padding: 2px 8px">IT</span>
+<span style="font-size: 12px; color: #5d6066">and more</span>
+</div>
+</section>
+
+<aside aria-label="Details" style="flex: 1 1 320px; min-width: 0; background: #ffffff; border: 1px solid #e5e4df; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{noSel}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">Scarlett's briefing</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3">{{briefHead}}</div>
+<div style="color: #3d4046">{{briefLine}}</div>
+<button type="button" onClick="{{goNeeds}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #0e6670; color: #ffffff; font-weight: 600; padding: 10px 16px">Review what needs you</button>
+<div style="border-top: 1px solid #eceae4; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">Latest</div>
+<sc-for list="{{latest}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; font-size: 14px"><span style="color: #5d6066; min-width: 44px">{{f.time}}</span><span><b style="font-weight: 600">{{f.who}}</b> {{f.text}}</span></div>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #5d6066">Tap a room to see what that agent is doing.</div>
+</div>
+</sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">{{selRoomNo}}</div>
+<button type="button" onClick="{{pickScarlett}}" style="min-height: 44px; border: 1px solid #e5e4df; background: #ffffff; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #17181a">Back to Scarlett</button>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{selName}} agent</div>
+<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: {{selPillBg}}; color: {{selPillFg}}">{{selStatus}}</div>
+<div><div style="font-size: 12px; color: #5d6066">Now</div><div>{{selNow}}</div></div>
+<div><div style="font-size: 12px; color: #5d6066">Reads from</div><div>{{selReads}}</div></div>
+<div><div style="font-size: 12px; color: #5d6066">Asks a person before</div><div>{{selYes}}</div></div>
+<div style="border-top: 1px solid #eceae4; padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">Today</div>
+<sc-for list="{{selFeed}}" as="f" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; font-size: 14px"><span style="color: #5d6066; min-width: 44px">{{f.time}}</span><span>{{f.text}}</span></div>
+</sc-for>
+</div>
+<button type="button" onClick="{{askSel}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #0e6670; color: #ffffff; font-weight: 600; padding: 10px 16px">Ask Scarlett about {{selName}}</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isNeeds}}" hint-placeholder-val="{{false}}">
+<section aria-label="Needs you" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">{{needsHead}}</h1>
+<p style="margin: 4px 0 0; color: #5d6066">Scarlett never moves money, changes a booking or touches HR records without a yes from a person. Every answer here is logged.</p>
+</div>
+<sc-for list="{{approvals}}" as="a" hint-placeholder-count="3">
+<div style="background: #ffffff; border: 1px solid #e5e4df; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d6066">{{a.agent}} · {{a.kind}}</span>
+<span style="font-size: 12px; color: #5d6066">{{a.time}}</span>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">{{a.title}}</div>
+<div style="color: #3d4046">{{a.detail}}</div>
+<sc-if value="{{a.pending}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{a.yes}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #0e6670; color: #ffffff; font-weight: 600; padding: 10px 16px">{{a.yesLabel}}</button>
+<button type="button" onClick="{{a.no}}" style="min-height: 44px; border: 1px solid #c9c7bf; border-radius: 10px; background: #ffffff; color: #17181a; font-weight: 600; padding: 10px 16px">{{a.noLabel}}</button>
+</div>
+</sc-if>
+<sc-if value="{{a.done}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: #1a6640; background: #e3f2e8; border-radius: 10px; padding: 10px 12px">
+<span style="font-weight: 600">{{a.result}}</span>
+<button type="button" onClick="{{a.undo}}" style="min-height: 36px; border: 1px solid #b9d9c4; border-radius: 8px; background: #ffffff; color: #1a6640; padding: 4px 10px; font-size: 13px">Undo (mockup)</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{isFeed}}" hint-placeholder-val="{{false}}">
+<section aria-label="Activity" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">What the agents did today</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{filters}}" as="fl" hint-placeholder-count="5">
+<button type="button" onClick="{{fl.pick}}" aria-pressed="{{fl.pressed}}" style="min-height: 40px; border: 1px solid {{fl.line}}; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; background: {{fl.bg}}; color: {{fl.fg}}">{{fl.label}}</button>
+</sc-for>
+</div>
+<div style="background: #ffffff; border: 1px solid #e5e4df; border-radius: 14px">
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f0efea">
+<span style="color: #5d6066; min-width: 48px; font-size: 14px">{{f.time}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 14px">{{f.who}}</span>
+<span style="font-size: 14px; color: #3d4046">{{f.text}}</span>
+</span>
+<span style="font-size: 11px; color: #5d6066; align-self: flex-start; border: 1px solid #e5e4df; border-radius: 6px; padding: 1px 6px">logged</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{false}}">
+<section aria-label="Ask Scarlett" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Ask Scarlett</h1>
+<p style="margin: 0; color: #5d6066">Ask once. Scarlett sends it to the right agent and answers with the source. In this mockup, try a sample question.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{samples}}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{q.ask}}" style="min-height: 40px; border: 1px solid #c9d9da; border-radius: 999px; background: #eef4f4; color: #0b5a63; padding: 6px 14px; font-size: 13px; font-weight: 500; text-align: left">{{q.q}}</button>
+</sc-for>
+</div>
+<div style="background: #ffffff; border: 1px solid #e5e4df; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 160px">
+<sc-if value="{{chatEmpty}}" hint-placeholder-val="{{true}}"><div style="color: #5d6066; font-size: 14px">No questions yet.</div></sc-if>
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.isUser}}" hint-placeholder-val="{{true}}">
+<div style="align-self: flex-end; max-width: 85%; background: #0e6670; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 14px">{{m.text}}</div>
+</sc-if>
+<sc-if value="{{m.isBot}}" hint-placeholder-val="{{false}}">
+<div style="align-self: flex-start; max-width: 85%; background: #f3f2ee; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: #0b5a63">Scarlett · via {{m.via}}</span>
+<span>{{m.text}}</span>
+<span style="font-size: 12px; color: #5d6066">Source: {{m.src}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<form onSubmit="{{onAskSubmit}}" style="display: flex; gap: 8px">
+<label for="askBox" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your question for Scarlett</label>
+<input id="askBox" type="text" value="{{askText}}" onChange="{{onAskChange}}" placeholder="Type a question for Scarlett" style="flex: 1; min-width: 0; min-height: 44px; border: 1px solid #c9c7bf; border-radius: 10px; padding: 8px 12px; font: inherit; box-sizing: border-box">
+<button type="submit" style="min-height: 44px; border: 0; border-radius: 10px; background: #0e6670; color: #ffffff; font-weight: 600; padding: 10px 18px">Ask</button>
+</form>
+</section>
+</sc-if>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #5d6066; border-top: 1px solid #e5e4df; padding-top: 14px">
+<span>Read-only OPERA and Dynamics in wave 1</span>
+<span>A person says yes on money, bookings and HR</span>
+<span>Every step logged</span>
+<span>This view only reads Scarlett's logs; the agents do the work</span>
+</footer>
+
+</div>
+</div>
+</template>
+<script>
+/* Minimal standalone runtime for a Design Component (.dc.html) page.
+   Supports {{holes}}, <sc-for>, <sc-if>, event attributes and setState. */
+(function () {
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var EVENTS = { onclick: 'click', onsubmit: 'submit', onchange: 'input', oninput: 'input' };
+
+  function lookup(expr, scope) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+    var parts = expr.split('.');
+    var v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, e) { var v = lookup(e, scope); return v == null ? '' : String(v); });
+  }
+  function child(scope, extra) { var s = Object.create(scope); for (var k in extra) s[k] = extra[k]; return s; }
+
+  function renderNodes(nodes, scope, out) {
+    for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], scope, out);
+  }
+  function renderNode(n, scope, out) {
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    var tag = n.localName;
+    if (tag === 'sc-if') {
+      var m = WHOLE.exec(n.getAttribute('value') || '');
+      if (m && lookup(m[1], scope)) renderNodes(n.childNodes, scope, out);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var lm = WHOLE.exec(n.getAttribute('list') || '');
+      var list = lm ? lookup(lm[1], scope) : null;
+      var as = n.getAttribute('as') || 'item';
+      if (list && list.length) for (var j = 0; j < list.length; j++) {
+        var extra = { $index: j }; extra[as] = list[j];
+        renderNodes(n.childNodes, child(scope, extra), out);
+      }
+      return;
+    }
+    var el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml'
+      ? document.createElementNS(n.namespaceURI, n.nodeName)
+      : document.createElement(tag);
+    for (var a = 0; a < n.attributes.length; a++) {
+      var at = n.attributes[a], name = at.name, val = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var w = WHOLE.exec(val);
+      if (EVENTS[name]) {
+        var fn = w ? lookup(w[1], scope) : null;
+        if (typeof fn === 'function') el.addEventListener(EVENTS[name], fn);
+        continue;
+      }
+      if (w) {
+        var raw = lookup(w[1], scope);
+        if (name === 'value' && 'value' in el) { el.value = raw == null ? '' : String(raw); continue; }
+        if (raw == null || raw === false) continue;
+        el.setAttribute(name, String(raw));
+      } else {
+        var s = val.indexOf('{{') >= 0 ? interp(val, scope) : val;
+        if (name === 'value' && 'value' in el) { el.value = s; continue; }
+        el.setAttribute(name, s);
+      }
+    }
+    var kids = n.content ? n.content.childNodes : n.childNodes;
+    renderNodes(kids, scope, el);
+    out.appendChild(el);
+  }
+
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    var next = {}, k;
+    for (k in this.state) next[k] = this.state[k];
+    for (k in p) next[k] = p[k];
+    this.state = next;
+    this.__render && this.__render();
+  };
+  DCLogic.prototype.forceUpdate = function () { this.__render && this.__render(); };
+  window.DCLogic = DCLogic;
+
+  window.mountDC = function (Component, template, root) {
+    var c = new Component({});
+    c.__render = function () {
+      var act = document.activeElement, id = act && act.id, s0, s1;
+      if (id && act.setSelectionRange) { s0 = act.selectionStart; s1 = act.selectionEnd; }
+      var frag = document.createDocumentFragment();
+      renderNodes(template.content.childNodes, c.renderVals(), frag);
+      root.replaceChildren(frag);
+      if (id) {
+        var n = document.getElementById(id);
+        if (n) { n.focus(); if (s0 != null && n.setSelectionRange) n.setSelectionRange(s0, s1); }
+      }
+    };
+    c.__render();
+    if (c.componentDidMount) c.componentDidMount();
+    return c;
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  data() {
+    return {
+      rooms: [
+        { id: 'eng', name: 'Engineering', roomNo: 'Room 1 · Engineering', base: 'working', progress: 64,
+          icon: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z',
+          nowClear: 'Slotting next week\u2019s PM schedule: 14 of 22 assets', nowWait: '',
+          desks: [{ n: 'PM scheduling' }],
+          reads: 'PM schedule and asset list (sample files)', yes: 'Moving a PM that takes a guest room out of order',
+          q: 'What\u2019s due on the PM schedule this week?', approvals: [] },
+        { id: 'acc', name: 'Accounting', roomNo: 'Room 2 · Accounting', base: 'working', progress: 86,
+          icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+          nowClear: 'Matching the rest of today\u2019s receipt photos to POs', nowWait: '2 receipts don\u2019t match a PO',
+          desks: [{ n: 'Receipt matching' }, { n: 'Purchasing', later: true }, { n: 'Payables', later: true }, { n: 'Receivables', later: true }, { n: 'Audit', later: true }, { n: 'Vouchering', later: true }],
+          reads: 'Dynamics, read-only; receipt photos sent on WhatsApp', yes: 'Any money: variances, petty cash, payments',
+          q: 'Which receipts don\u2019t match a PO?', approvals: ['acc1', 'acc2'] },
+        { id: 'ops', name: 'Operations', roomNo: 'Room 3 · Operations', base: 'done',
+          icon: 'M4 18h16M6 18a6 6 0 0 1 12 0M12 12V9M10 9h4',
+          nowClear: '9 AM pickup report sent to the GM', nowWait: '',
+          desks: [{ n: 'Reservations' }, { n: 'Back Office' }, { n: 'Rooms' }],
+          reads: 'OPERA, read-only', yes: 'Any booking change',
+          q: 'How many arrivals today?', approvals: [] },
+        { id: 'rev', name: 'Revenue', roomNo: 'Room 4 · Revenue Manager', base: 'done',
+          icon: 'M4 20V4M4 20h16M7 15l4-4 3 3 5-6',
+          nowClear: 'RM follow-ups drafted, weekend BEOs checked', nowWait: 'A group rate needs your sign-off',
+          desks: [{ n: 'RM follow-ups' }, { n: 'BEOs' }],
+          reads: 'OPERA, read-only; BEO folder', yes: 'Rates, group blocks and discounts',
+          q: 'Any BEOs this weekend?', approvals: ['rev1'] }
+      ],
+      approvals: [
+        { id: 'acc1', room: 'acc', agent: 'Accounting', kind: 'Money', time: '08:41',
+          title: 'Receipt is \u20b11,550 over its PO',
+          detail: 'Receipt photo from the engineering store, Supplier A: \u20b118,450 against PO-SAMPLE-0412 for \u20b116,900. Two items cost more than quoted.',
+          yesLabel: 'Approve the difference', noLabel: 'Send back to Purchasing',
+          yesDone: 'You approved the \u20b11,550 difference', noDone: 'Sent back to Purchasing' },
+        { id: 'acc2', room: 'acc', agent: 'Accounting', kind: 'Money', time: '08:41',
+          title: 'Receipt with no PO, \u20b14,200',
+          detail: 'Fuel receipt sent on WhatsApp by the transport team. No matching PO in Dynamics.',
+          yesLabel: 'File as petty cash', noLabel: 'Ask for a PO',
+          yesDone: 'You filed it as petty cash', noDone: 'Asked the transport team for a PO' },
+        { id: 'rev1', room: 'rev', agent: 'Revenue', kind: 'Booking and rate', time: '08:12',
+          title: 'Group rate 15% under the best available rate',
+          detail: 'Corporate retreat, 24 rooms, Feb 12 to 14. Holding the block at this rate needs a yes before Sales replies.',
+          yesLabel: 'Approve the rate', noLabel: 'Decline',
+          yesDone: 'You approved the group rate', noDone: 'You declined the group rate' }
+      ],
+      feed: [
+        { time: '08:58', room: 'ops', who: 'Operations', text: 'Sent the 9 AM pickup report to the GM: 41 arrivals, 37 departures.' },
+        { time: '08:41', room: 'acc', who: 'Accounting', text: 'Matched 12 of 14 receipt photos to POs in Dynamics. 2 sent to you.' },
+        { time: '08:15', room: 'eng', who: 'Engineering', text: 'Pulled this week\u2019s PM list: 22 assets due.' },
+        { time: '08:12', room: 'rev', who: 'Revenue', text: 'Flagged a group rate under the floor and sent it to you.' },
+        { time: '07:50', room: 'rev', who: 'Revenue', text: 'Drafted follow-ups for 3 RM leads for Sales to review.' },
+        { time: '07:32', room: 'scarlett', who: 'Scarlett', text: 'Routed a Front Office question about early check-ins to Operations.' },
+        { time: '07:05', room: 'rev', who: 'Revenue', text: 'Checked Saturday\u2019s wedding BEO against its function sheet: menu count matches.' },
+        { time: '06:30', room: 'scarlett', who: 'Scarlett', text: 'Morning check: 4 agents online, OPERA and Dynamics reachable, read-only.' }
+      ],
+      answers: {
+        eng: { via: 'Engineering', src: 'PM schedule (sample)', text: '22 assets are due this week. 14 have a slot and 8 still need one. The chiller PM on Thursday falls on a full-house night, so Engineering suggests Saturday morning.' },
+        acc: { via: 'Accounting', src: 'Dynamics, read-only (sample)', text: '2 of today\u2019s 14 receipts don\u2019t match. One is \u20b11,550 over its PO and one has no PO. Both are waiting in Needs you.' },
+        ops: { via: 'Operations', src: 'OPERA, read-only (sample)', text: '41 arrivals and 37 departures at Mactan today, from the 9 AM pickup report. 6 arrivals are VIP-flagged.' },
+        rev: { via: 'Revenue', src: 'BEO folder (sample)', text: '2 BEOs: a wedding on Saturday for 120 guests and a corporate lunch on Sunday for 40. Both match their function sheets.' }
+      }
+    };
+  }
+
+  renderVals() {
+    const s = Object.assign({ tab: 'office', sel: '', decided: {}, chat: [], askText: '', filter: 'all', extra: [] }, this.state || {});
+    const D = this.data();
+    const set = (p) => this.setState(p);
+    const STYLES = {
+      working: { label: 'Working', bg: '#e2f0f1', fg: '#0b5a63', dot: '#0e6670', cls: 'pulse' },
+      waiting: { label: 'Waiting on you', bg: '#fcefdc', fg: '#7f4500', dot: '#d97706', cls: '' },
+      done: { label: 'Done for now', bg: '#e3f2e8', fg: '#1a6640', dot: '#2f9e62', cls: '' }
+    };
+    const ask = (roomId, question) => {
+      const a = D.answers[roomId];
+      const st = Object.assign({ chat: [] }, this.state || {});
+      set({ tab: 'ask', chat: st.chat.concat([{ user: true, text: question }, { user: false, text: a.text, via: a.via, src: a.src }]) });
+    };
+
+    const pendingOf = (r) => r.approvals.filter((id) => !s.decided[id]).length;
+    const rooms = D.rooms.map((r) => {
+      const p = pendingOf(r);
+      const status = p ? 'waiting' : r.base;
+      const st = STYLES[status];
+      return {
+        name: r.name, roomNo: r.roomNo, icon: r.icon,
+        now: p ? r.nowWait : r.nowClear,
+        statusLabel: st.label, pillBg: st.bg, pillFg: st.fg, dot: st.dot, dotClass: st.cls,
+        status, showProgress: status === 'working' && !!r.progress, progressW: (r.progress || 0) + '%',
+        border: s.sel === r.id ? '#0e6670' : '#e5e4df', pressed: s.sel === r.id ? 'true' : 'false',
+        desks: r.desks.map((d) => ({ n: d.later ? d.n + ' · later' : d.n, line: d.later ? 'dashed' : 'solid', fg: d.later ? '#5d6066' : '#17181a', bg: d.later ? '#ffffff' : '#f6f5f2' })),
+        pick: () => set({ sel: r.id })
+      };
+    });
+    const pendingTotal = D.approvals.filter((a) => !s.decided[a.id]).length;
+    const count = (k) => rooms.filter((r) => r.status === k).length;
+
+    const allFeed = s.extra.concat(D.feed);
+    const tabs = [['office', 'Office'], ['needs', 'Needs you'], ['feed', 'Activity'], ['ask', 'Ask Scarlett']].map(([id, label]) => ({
+      label, count: pendingTotal, hasCount: id === 'needs' && pendingTotal > 0,
+      bg: s.tab === id ? '#0f2a2e' : 'transparent', fg: s.tab === id ? '#ffffff' : '#3d4046',
+      pressed: s.tab === id ? 'true' : 'false', pick: () => set({ tab: id })
+    }));
+
+    const decide = (a, yes) => {
+      const st = Object.assign({ decided: {}, extra: [] }, this.state || {});
+      const decided = Object.assign({}, st.decided); decided[a.id] = yes ? 'yes' : 'no';
+      const entry = { time: 'now', room: a.room, who: 'You', text: (yes ? a.yesDone : a.noDone) + ' (' + a.agent + ').' };
+      set({ decided, extra: [entry].concat(st.extra) });
+    };
+    const approvals = D.approvals.map((a) => {
+      const d = s.decided[a.id];
+      return {
+        agent: a.agent, kind: a.kind, time: a.time, title: a.title, detail: a.detail,
+        yesLabel: a.yesLabel, noLabel: a.noLabel, pending: !d, done: !!d,
+        result: d === 'yes' ? a.yesDone + ' · logged' : a.noDone + ' · logged',
+        yes: () => decide(a, true), no: () => decide(a, false),
+        undo: () => { const st = Object.assign({ decided: {} }, this.state || {}); const x = Object.assign({}, st.decided); delete x[a.id]; set({ decided: x }); }
+      };
+    });
+
+    const filters = [['all', 'All'], ['scarlett', 'Scarlett'], ['acc', 'Accounting'], ['ops', 'Operations'], ['eng', 'Engineering'], ['rev', 'Revenue']].map(([id, label]) => ({
+      label, pick: () => set({ filter: id }), pressed: s.filter === id ? 'true' : 'false',
+      bg: s.filter === id ? '#0f2a2e' : '#ffffff', fg: s.filter === id ? '#ffffff' : '#3d4046', line: s.filter === id ? '#0f2a2e' : '#d8d6cf'
+    }));
+    const feed = allFeed.filter((f) => s.filter === 'all' || f.room === s.filter);
+
+    const selR = D.rooms.find((r) => r.id === s.sel);
+    const selV = rooms.find((r, i) => D.rooms[i].id === s.sel);
+
+    const chat = s.chat.map((m) => ({ isUser: m.user, isBot: !m.user, text: m.text, via: m.via, src: m.src }));
+    const samples = D.rooms.map((r) => ({ q: r.q, ask: () => ask(r.id, r.q) }));
+
+    return {
+      tabs, rooms, approvals, filters, feed, chat, samples,
+      isOffice: s.tab === 'office', isNeeds: s.tab === 'needs', isFeed: s.tab === 'feed', isAsk: s.tab === 'ask',
+      nWorking: count('working'), nDone: count('done'), pendingTotal,
+      scarlettBorder: s.sel ? '#0f2a2e' : '#5fc3cc', scarlettPressed: s.sel ? 'false' : 'true',
+      pickScarlett: () => set({ sel: '' }),
+      goNeeds: () => set({ tab: 'needs' }),
+      noSel: !selR, hasSel: !!selR,
+      briefHead: pendingTotal ? pendingTotal + (pendingTotal === 1 ? ' thing needs' : ' things need') + ' your yes.' : 'Nothing needs you right now.',
+      briefLine: count('working') + ' working, ' + count('waiting') + ' waiting on you, ' + count('done') + ' done for now. All reads are read-only.',
+      latest: allFeed.slice(0, 3),
+      selName: selR ? selR.name : '', selRoomNo: selR ? selR.roomNo : '',
+      selNow: selV ? selV.now : '', selStatus: selV ? selV.statusLabel : '',
+      selPillBg: selV ? selV.pillBg : '#ffffff', selPillFg: selV ? selV.pillFg : '#17181a',
+      selReads: selR ? selR.reads : '', selYes: selR ? selR.yes : '',
+      selFeed: selR ? allFeed.filter((f) => f.room === selR.id || (f.who === 'You' && f.room === selR.id)) : [],
+      askSel: () => { if (selR) ask(selR.id, selR.q); },
+      needsHead: pendingTotal ? pendingTotal + ' waiting on you' : 'All caught up',
+      chatEmpty: chat.length === 0,
+      askText: s.askText,
+      onAskChange: (e) => set({ askText: e.target.value }),
+      onAskSubmit: (e) => {
+        e.preventDefault();
+        const st = Object.assign({ chat: [], askText: '' }, this.state || {});
+        const t = (st.askText || '').trim();
+        if (!t) return;
+        set({ askText: '', chat: st.chat.concat([{ user: true, text: t }, { user: false, via: 'routing', src: 'mockup', text: 'In the live build I would send this to the right agent and answer with the source. This mockup only answers the sample questions above.' }]) });
+      }
+    };
+  }
+}
+mountDC(Component, document.getElementById('dc'), document.getElementById('app'));
+</script>
+</body>
+</html>
